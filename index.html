@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MCP Host UI</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <main class="layout">
+      <section class="panel">
+        <h1>MCP Host UI</h1>
+        <p>Connect to your existing MCP app server and launch tools inside an iframe.</p>
+
+        <div class="section">
+          <label for="serverUrl">MCP server URL</label>
+          <div class="input-row">
+            <input id="serverUrl" type="url" placeholder="https://localhost:3000" />
+            <button id="connectButton">Connect</button>
+          </div>
+          <p class="hint">Enter the base URL of the MCP app server and press Connect.</p>
+        </div>
+
+        <div class="section">
+          <label for="toolSelect">Select a tool or action</label>
+          <div class="controls" id="toolButtons"></div>
+          <select id="toolSelect">
+            <option value="">-- Choose a tool --</option>
+          </select>
+          <button id="runToolButton">Run selected tool</button>
+        </div>
+
+        <div class="section status-card">
+          <div><strong>Connection:</strong> <span id="connectionStatus">Not connected</span></div>
+          <div><strong>Selected tool:</strong> <span id="activeTool">None</span></div>
+          <div><strong>Gemini env:</strong> <span id="geminiStatus">Checking...</span></div>
+          <div><strong>Last action:</strong> <span id="statusMessage">Waiting for input</span></div>
+        </div>
+      </section>
+
+      <section class="iframe-panel">
+        <div class="iframe-header">
+          <h2 id="iframeLabel">Active session</h2>
+          <p id="iframeDescription">No tool loaded yet. Select a connected tool to open it here.</p>
+        </div>
+        <iframe id="toolFrame" title="MCP tool iframe"></iframe>
+      </section>
+    </main>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
